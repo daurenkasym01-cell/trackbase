@@ -1,0 +1,28 @@
+services:
+  # Java Spring Boot API (Docker, SQLite database baked into the image)
+  - type: web
+    name: trackbase-api
+    runtime: docker
+    rootDir: backend
+    plan: free
+    healthCheckPath: /api/stats
+    envVars:
+      - key: CORS_ORIGINS
+        value: https://trackbase-web.onrender.com
+
+  # React frontend (static site)
+  - type: web
+    name: trackbase-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_USE_MOCK
+        value: "false"
+      - key: VITE_API_URL
+        value: https://trackbase-api.onrender.com
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
