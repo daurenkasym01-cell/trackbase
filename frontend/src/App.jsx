@@ -8,6 +8,7 @@ import Genre from './pages/Genre.jsx';
 import Genres from './pages/Genres.jsx';
 import Track from './pages/Track.jsx';
 import Insights from './pages/Insights.jsx';
+import AddTrack from './pages/AddTrack.jsx';
 
 function NotFound() {
   return (
@@ -30,6 +31,7 @@ export default function App() {
         <Route path="/genre/:id" element={<Genre />} />
         <Route path="/track/:id" element={<Track />} />
         <Route path="/insights" element={<Insights />} />
+        <Route path="/add" element={<AddTrack />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

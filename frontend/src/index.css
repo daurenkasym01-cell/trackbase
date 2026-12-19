@@ -276,3 +276,21 @@ input { font: inherit; color: inherit; }
   .panel-grid { grid-template-columns: 1fr; }
   .features { grid-template-columns: 110px 1fr 44px; }
 }
+
+/* ---------- Add track form ---------- */
+.add-form { display: grid; gap: 18px; max-width: 560px; }
+.add-form label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
+.add-form label small { font-weight: 400; color: var(--text-2); }
+.add-form input, .add-form select {
+  background: var(--elevated); border: 1px solid transparent; border-radius: 6px;
+  padding: 11px 14px; font-size: 16px; color: var(--text); min-height: 44px;
+}
+.add-form input:focus, .add-form select:focus { outline: 2px solid var(--accent); }
+.add-form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.add-form .check { display: flex; align-items: center; gap: 10px; font-weight: 400; }
+.add-form .check input { min-height: 0; width: 18px; height: 18px; accent-color: var(--accent); }
+.add-form button.chip { justify-self: start; background: var(--accent); color: #000; font-weight: 700; padding: 0 28px; min-height: 44px; border: 0; cursor: pointer; }
+.add-form button.chip:disabled { opacity: 0.6; cursor: wait; }
+.add-error { color: #ff7b7b; margin: 0; }
+.add-ok { background: var(--elevated); border-radius: 8px; padding: 20px 24px; max-width: 560px; display: grid; gap: 8px; }
+.add-ok b { color: var(--accent); }

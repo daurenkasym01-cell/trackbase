@@ -271,3 +271,33 @@ export async function mockGet(path) {
   }
   notFound();
 }
+
+// Mock of POST /api/tracks and DELETE /api/tracks/:id (keeps the new track in memory until reload).
+export async function mockPost(path, body) {
+  await new Promise((r) => setTimeout(r, 200));
+  const slug = (x) => x.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'x';
+  const genreKey = Object.keys(genres).find((k) => genres[k].name === body.genre);
+  if (!genreKey) throw Object.assign(new Error(`Unknown genre: ${body.genre}`), { status: 400 });
+  const artistIds = body.artists.map((name) => {
+    const found = Object.values(artists).find((a) => a.name === name);
+    if (found) return found.id;
+    const id = slug(name);
+    artists[id] = { id, name, tracks: 1, avg_popularity: null, genres: [] };
+    return id;
+  });
+  let album = Object.values(albums).find((a) => a.name === body.album && a.artist_id === artistIds[0]);
+  if (!album) {
+    album = { id: slug(body.album), name: body.album, artist_id: artistIds[0] };
+    albums[album.id] = album;
+  }
+  const id = `TB_${Math.random().toString(36).slice(2, 21).padEnd(19, 'x')}`;
+  tracks.push({ id, name: body.name, artistIds, albumId: album.id, popularity: body.popularity,
+    duration_ms: body.duration_ms ?? null, explicit: !!body.explicit, genres: [genreKey] });
+  return {
+    id, name: body.name,
+    artists: artistIds.map((a) => ({ id: a, name: artists[a].name })),
+    album: { id: album.id, name: album.name },
+    genre: { id: genreKey, name: genres[genreKey].name },
+    popularity: body.popularity, duration_ms: body.duration_ms ?? null, explicit: !!body.explicit,
+  };
+}

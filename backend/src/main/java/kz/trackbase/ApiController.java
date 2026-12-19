@@ -16,7 +16,7 @@ import java.util.Map;
 
 /**
  * The 10 GET endpoints of the frontend's API.md, on top of spotify.db (schema v2).
- * The API only reads data. Answers are plain maps so the JSON field names match the contract exactly.
+ * The read endpoints are here; the write endpoints (add and delete a track) are in TrackWriteController. Answers are plain maps so the JSON field names match the contract exactly.
  */
 @RestController
 public class ApiController {

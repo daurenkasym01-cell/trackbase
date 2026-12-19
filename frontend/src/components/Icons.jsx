@@ -10,6 +10,7 @@ export const HomeIcon = (p) => <Svg {...p}><path d="M3 10.5 12 3l9 7.5V21h-6v-6H
 export const SearchIcon = (p) => <Svg {...p}><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></Svg>;
 export const GenresIcon = (p) => <Svg {...p}><path d="M4 6h16M4 12h16M4 18h10" /></Svg>;
 export const InsightsIcon = (p) => <Svg {...p}><path d="M3 21h18M6 17V9M11 17V5M16 17v-6M20 17v-3" /></Svg>;
+export const AddIcon = (p) => <Svg {...p}><path d="M12 5v14M5 12h14" /></Svg>;
 export const PlayIcon = ({ size = 24 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg>
 );

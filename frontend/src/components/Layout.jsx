@@ -7,7 +7,7 @@ import { Cover } from './Cover.jsx';
 import { ArtistLinks } from './TrackTable.jsx';
 import { duration, int, plural } from '../utils/format.js';
 import {
-  GenresIcon, HeartIcon, HomeIcon, InsightsIcon, LogoIcon,
+  GenresIcon, HeartIcon, HomeIcon, InsightsIcon, AddIcon, LogoIcon,
   NextIcon, PauseIcon, PlayIcon, PrevIcon, SearchIcon, ShuffleIcon, VolumeIcon,
 } from './Icons.jsx';
 
@@ -43,6 +43,7 @@ function Sidebar() {
         <NavLink to="/search" className={link}><SearchIcon /><span>Search</span></NavLink>
         <NavLink to="/genres" className={link}><GenresIcon /><span>Genres</span></NavLink>
         <NavLink to="/insights" className={link}><InsightsIcon /><span>Insights</span></NavLink>
+        <NavLink to="/add" className={link}><AddIcon /><span>Add track</span></NavLink>
       </nav>
 
       <div className="side-box">
